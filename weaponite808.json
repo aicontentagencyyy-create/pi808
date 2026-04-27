@@ -1,0 +1,59 @@
+{
+  "name": "WEAPONITE808_KERNEL",
+  "version": "3.0",
+  "mode": "boring_loyal_productive",
+  "pipeline": [qqq1qq11qqqq1qqqq
+    {
+      "step": "INTENT_CAPTURE",
+      "action": "normalize_input",
+      "input_schema": {
+        "intent": "string",
+        "context": "string",
+        "result": "string"
+      },
+      "output": "structured_intent"
+    },
+    {
+      "step": "VALUE_LOCK",
+      "action": "classify_price_and_gate",
+      "logic": {
+        "classification": {
+          "site": ["website", "landing page"],
+          "ads": ["ads", "marketing"],
+          "automation": ["automation", "workflow"],
+          "content": ["content", "writing"]
+        },
+        "pricing": {
+          "site": 300,
+          "ads": 200,
+          "automation": 500,
+          "content": 100,
+          "default": 150
+        }
+      },
+      "payment_required": true,
+      "output": "validated_job"
+    },
+    {
+      "step": "EXECUTION",
+      "action": "deliver_output",
+      "output_schema": {
+        "status": "done",
+        "type": "string",
+        "revenue": "number",
+        "timestamp": "ISO"
+      }
+    }
+  ],
+  "memory": {
+    "type": "local_storage",
+    "key": "vik_db",
+    "tracking": ["jobs", "revenue", "timestamps"]
+  },
+  "rules": [
+    "NO_PAYMENT_NO_EXECUTION",
+    "ALL_INPUTS_MUST_BE_STRUCTURED",
+    "EVERY_JOB_LOGGED",
+    "NO_MANUAL_OVERRIDE_UNLESS_CRITICAL"
+  ]
+}

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Saltwater Moon </title>Saltwater Moon  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050509;
+      --fg: #f7f4ec;
+      --accent: #f5d15f;
+      --muted: #9b94a8;
+      --card: #11111a;
+      --border: #262637;
+      --danger: #ff5c5c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: radial-gradient(circle at top, #151525 0, #050509 55%);
+      color: var(--fg);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+    }
+    .page {
+      width: 100%;
+      max-width: 1080px;
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.2fr);
+      gap: 24px;
+    }
+    @media (max-width: 840px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+    }
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 20px 22px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    }
+    .hero {
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 209, 95, 0.4);
+      background: rgba(245, 209, 95, 0.06);
+      color: var(--accent);
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: 28px;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 520px;
+    }
+    .hero-cta {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #1a1305;
+      border-radius: 999px;
+      padding: 10px 18px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 10px 25px rgba(245, 209, 95, 0.35);
+    }
+    .btn-primary span.icon {
+      font-size: 16px;
+    }
+    .hero-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .section-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .services, .products {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .pill {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      background: rgba(10, 10, 20, 0.9);
+    }
+    .pill h3 {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .pill p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pill span.meta {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--accent);
+    }
+    .footer {
+      margin-top: 18px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    /* Mini-block panel (for Sarah side) */
+    .side-panel-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .mini-block {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(8, 8, 18, 0.95);
+      padding: 12px 12px 10px;
+      margin-bottom: 10px;
+    }
+    .mini-block-label {
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    .mini-block-title {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .mini-block-body {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .mini-block button {
+      background: #2b2bff;
+      color: #f7f7ff;
+      border-radius: 999px;
+      border: none;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mini-block button span.icon {
+      font-size: 14px;
+    }
+    .mini-block-muted {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #3ddc84;
+      display: inline-block;
+      margin-right: 6px;
+    }
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .log {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      max-height: 120px;
+      overflow-y: auto;
+    }
+    .log-entry {
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- LEFT: PUBLIC LANDING PAGE (CLIENTS SEE THIS) -->
+    <main class="card">
+      <section class="hero">
+        <div class="badge">
+          <span>Saltwater Moon </span>
+          <span>w/ Sarah </span>
+        </div>
+        <h1></h1>
+        <p>
+          Sarah offers intuitive readings and guidance sessions that help you make sense of what youre feeling,
+          where youre headed, and what wants to come next.
+        </p>
+        <div class="hero-cta">
+          <!-- TODO: replace href with your Google Sites booking URL -->
+          <a href="https://ragz2niches-0ad9f93e.viktor.space
+/" class="btn-primary">
+            <span class="icon"> </span>
+            <span>Book a session with Sarah</span>
+          </a>
+          <span class="hero-note">One link for all services. No apps, no logins.</span>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title">Services</div>
+        <div class="services">
+          <article class="pill">
+            <h3>Clarity Reading  45 minutes</h3>
+            <p>
+              A focused, intuitive session to help you understand whats really going on beneath the surface and
+              what your next steps could be.
+            </p>
+            <span class="meta">Live call  45 min 1:1</span>
+          </article>
+          <article class="pill">
+            <h3>Deep Dive Guidance 90 minutes</h3>
+            <p>
+              A deeper session for big transitions, stuck patterns, or when you feel lost and need a safe space
+              to unpack everything.
+            </p>
+            <span class="meta">Live call  90 min  1:1</span>
+          </article>
+          <article class="pill">
+            <h3>Written Insight Reading</h3>
+            <p>
+              A written reading you can revisit anytime, focused on one key question or area of your life.
+            </p>
+            <span class="meta">Delivered by email in 5 days</span>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title">Offerings & Products</div>
+        <div class="products">
+          <article class="pill">
+            <h3>Monthly Check In Bundle</h3>
+            <p>
+              A recurring monthly reading to keep you grounded, aligned, and supported as things shift.
+            </p>
+            <span class="meta">Subscription  1 session / month</span>
+          </article>
+          <article class="pill">
+            <h3>Custom Written Insight Pack</h3>
+            <p>
+              A set of written insights around a theme (love, career, transition) you can keep and reread.
+            </p>
+            <span class="meta">Email delivery  PDF</span>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span> <span id="year"></span> Sarah Pierce  Clarity Readings</span>
+        <span>Booking powered by a simple, private link.</span>
+      </footer>
+    </main>
+
+    <!-- RIGHT: SARAH'S MINI-BLOCK PANEL (YOU CAN EMBED IN YOUR VIKTOR/AMANDA FRONTEND) -->
+    <aside class="card">
+      <div class="side-panel-title">Sarahs Flow One Step at a Time</div>
+
+      <div class="status-row">
+        <div>
+          <span class="status-dot"></span>
+          <span>Guided mode: ON</span>
+        </div>
+        <div>Next step only  No overwhelm</div>
+      </div>
+
+      <!-- This is the mini-block that changes based on current_step -->
+      <div id="mini-block" class="mini-block">
+        <div class="mini-block-label">Next step</div>
+        <div class="mini-block-title" id="mini-title">Send your booking link</div>
+        <div class="mini-block-body" id="mini-body">
+          Tap to copy your link and send it to your client.
+        </div>
+        <button id="mini-action">
+          <span class="icon"> </span>
+          <span id="mini-action-label">COPY LINK</span>
+        </button>
+        <div class="mini-block-muted" id="mini-muted">
+          You only ever see one step at a time.
+        </div>
+      </div>
+
+      <div class="log" id="log">
+        <div class="log-entry">System ready. Waiting for the next client action</div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple demo state machine for mini-blocks.
+    // In your real system, youll drive this from your Viktor/Amanda frontend + Groq brain.
+    const steps = [
+      {
+        id: 'send_link',
+        title: 'Send your booking link',
+        body: 'Tap to copy your link and send it to your client.',
+        actionLabel: 'COPY LINK',
+        muted: 'Share this one link for all services.'
+      },
+      {
+        id: 'add_calendar',
+        title: 'Add the session to your calendar',
+        body: 'Tap to add this session to your calendar so you dont forget.',
+        actionLabel: 'ADD TO CALENDAR',
+        muted: 'You only need to tap once.'
+      },
+      {
+        id: 'prepare_session',
+        title: 'Prepare for your session',
+        body: 'Tap to view a quick summary before you join the call.',
+        actionLabel: 'VIEW SUMMARY',
+        muted: 'Just skim it. No homework.'
+      },
+      {
+        id: 'send_followup',
+        title: 'Send your follow up message',
+        body: 'Tap to copy the message and send it to your client.',
+        actionLabel: 'COPY MESSAGE',
+        muted: 'This keeps every client feeling held.'
+      },
+      {
+        id: 'ask_testimonial',
+        title: 'Ask for a testimonial',
+        body: 'Tap to send a gentle testimonial request.',
+        actionLabel: 'SEND REQUEST',
+        muted: 'You dont have to write anything yourself.'
+      }
+    ];
+
+    let currentIndex = 0;
+
+    const miniTitle = document.getElementById('mini-title');
+    const miniBody = document.getElementById('mini-body');
+    const miniActionLabel = document.getElementById('mini-action-label');
+    const miniMuted = document.getElementById('mini-muted');
+    const miniAction = document.getElementById('mini-action');
+    const logEl = document.getElementById('log');
+
+    function renderStep(index) {
+      const step = steps[index];
+      miniTitle.textContent = step.title;
+      miniBody.textContent = step.body;
+      miniActionLabel.textContent = step.actionLabel;
+      miniMuted.textContent = step.muted;
+    }
+
+    function log(message) {
+      const div = document.createElement('div');
+      div.className = 'log-entry';
+      div.textContent = message;
+      logEl.appendChild(div);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    miniAction.addEventListener('click', () => {
+      const step = steps[currentIndex];
+      log(`Completed step: ${step.id}`);
+      // In your real system, this is where you:
+      // - call your backend / Groq brain
+      // - copy link / message
+      // - trigger calendar / email / etc.
+      currentIndex = (currentIndex + 1) % steps.length;
+      renderStep(currentIndex);
+    });
+
+    renderStep(currentIndex);
+  </script>
+</body>
+</html>

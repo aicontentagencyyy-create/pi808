@@ -1,0 +1,136 @@
+amanda-system/
+│
+├── index.jsimport { doorknob } from "./layers/doorknob.js";
+import { boomerang } from "./layers/boomerang.js";
+import { stator } from "./layers/stator.js";
+import { frozenSpine } from "./layers/frozenSpine.js";
+import { workline } from "./layers/workline.js";
+import { engines } from "./layers/engines.js";
+import { cogpt } from "./layers/cogpt.js";
+import { blackbox } from "./layers/blackbox.js";
+
+export async function organism(userText, sessionId) {
+  const front = doorknob(userText);
+  const boom = boomerang(front);
+  const state = await stator(boom, sessionId);
+  const routed = frozenSpine(state);
+  const wl = await workline(routed);
+  const eng = await engines(wl);
+  const orchestrated = await cogpt(eng);
+  const final = await blackbox(orchestrated, sessionId);
+
+  return final;
+}
+│
+├── layers/
+│   ├── doorknob.js export function doorknob(userText) {
+  return {
+    raw: userText,
+    origin: "doorknob",
+    amplified: true,
+    unique: true,
+    emotionalTone: "safe",
+    timestamp: Date.now(),
+  };
+}
+│   ├── boomerang.js export function boomerang(front) {
+  return {
+    ...front,
+    interpreted: `Amanda heard: ${front.raw}`,
+    mode: inferMode(front.raw),
+    purpose: extractPurpose(front.raw),
+    boomerang: true,
+  };
+}
+
+function inferMode(text) {
+  const t = text.toLowerCase();
+  if (t.includes("build")) return "builder";
+  if (t.includes("code")) return "dev";
+  if (t.includes("research")) return "scientist";
+  return "simple";
+}
+
+function extractPurpose(text) {
+  return text.trim().slice(0, 200);
+}
+│   ├── stator.js import redis from "../utils/redisClient.js";
+
+export async function stator(intent, sessionId) {
+  const key = `intent:${sessionId}`;
+
+  await redis.set(key, JSON.stringify(intent), {
+    EX: 60 * 30,
+  });
+
+  return { ...intent, stateKey: key };
+}
+│   ├── frozenSpine.js export function frozenSpine(state) {
+  return {
+    ...state,
+    validated: true,
+    route:
+      state.mode === "builder"
+        ? "workline"
+        : state.mode === "dev"
+        ? "engines"
+        : "workline",
+  };
+}
+│   ├── workline.js export async function workline(route) {
+  return {
+    ...route,
+    workline: {
+      intake: `Intake processed: ${route.purpose}`,
+      architect: "Architecture drafted",
+      engineer: "Engineered output",
+      healer: "Healed + cleaned",
+      scribe: "Logged + documented",
+    },
+  };
+}
+│   ├── engines.js export async function engines(worklineOutput) {
+  return {
+    ...worklineOutput,
+    engines: {
+      drift: "Drift engine applied",
+      samegum: "SameGum engine synced",
+      loop: "Loop engine cycled",
+      pipedreams: "PipeDreams engine expanded",
+      fixer: "Fixer engine corrected",
+    },
+  };
+}
+│   ├── cogpt.js export async function cogpt(engined) {
+  return {
+    ...engined,
+    orchestrated: true,
+    summary: "CoGPT assembled the final output.",
+  };
+}
+│   └── blackbox.js export async function blackbox(final, sessionId) {
+  return {
+    sessionId,
+    output: final,
+    stored: true,
+    safe: true,
+  };
+}export async function blackbox(final, sessionId) {
+  return {
+    sessionId,
+    output: final,
+    stored: true,
+    safe: true,
+  };
+}
+│
+└── utils/
+    └── redisClient.js import { createClient } from "redis";
+
+const redis = createClient({
+  url: process.env.REDIS_URL || "redis://localhost:6379",
+});
+
+redis.connect().catch(console.error);
+
+export default redis;
